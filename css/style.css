@@ -272,11 +272,10 @@ main {
     transform: scale(1.05);
 }
 
-/* 「先買個桶」+ 桶子圖片 */
 #answer {
     display: none;
     position: relative;   /* 給桶子當定位基準 */
-    width: fit-content;   /* 寬度只包住文字，桶子才能貼在文字右邊 */
+    width: fit-content;
     margin: 0 auto;
     cursor: default;
 }
@@ -290,18 +289,32 @@ main {
     color: rgb(255, 196, 0);
 }
 
-/* 桶子脫離排版：浮在文字右邊、垂直置中，不會把方塊撐大 */
 .bucket-wrap {
     position: absolute;
     left: calc(100% + 16px);
     top: 50%;
     transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
+.bucket-wrap i {
+    font-size: 24px;
+    color: #777;
+}
+
+#bucketCount {
+    font-weight: bold;
+    font-size: 18px;
+}
 #bucketImg {
     width: 70px;
     height: 70px;
-    object-fit: contain;
+    font-size: 56px;
+    line-height: 70px;
+    text-align: center;
     display: block;
     transition: transform 0.2s;
     -webkit-user-drag: none;
@@ -354,12 +367,9 @@ main {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff6b0, #ffd700 45%, #c99400);
-    border: 2px solid #b8860b;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    color: #8a6100;
-    font: bold 18px/30px sans-serif;
+    font: 28px/34px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
     text-align: center;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
     pointer-events: auto; /* 金幣本身可以抓 */
     cursor: grab;
     touch-action: none;
@@ -369,7 +379,7 @@ main {
 
 .coin.dragging {
     cursor: grabbing;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+    filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.5));
 }
 
 /* 進桶動畫 */

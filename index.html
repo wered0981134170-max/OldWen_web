@@ -5,14 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OldWen</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
     <nav>
         <h1 class="title">個人網頁 · GR_WQX_STi</h1>
         <div class="nav-links">
-            <a href="./index.html" class="active">首頁</a>
-            <a href="./gallery.html">畫廊</a>
-            <a href="./event.html">賽事</a>
+            <a href="./index.html" class="active">
+                <i class="fa-solid fa-house"></i>
+                首頁
+            </a>
+            <a href="./gallery.html">
+                <i class="fa-solid fa-images"></i>
+                畫廊
+            </a>
+            <a href="./event.html">
+                <i class="fa-solid fa-trophy"></i>
+                賽事
+            </a>
         </div>
     </nav>
 
@@ -28,14 +38,13 @@
 
         <div class="cards">
             <div class="card">
-                <div class="card-icon">🎂</div>
+                <div class="card-icon">🗿</div>
                 <h3>基本資料</h3>
                 <p>
                     <strong>姓名：</strong>溫青烜<br>
                     <strong>生日：</strong>2006 / 10 / 20<br>
                     <strong>星座：</strong>天秤座<br>
-                    <strong>出生：</strong>高雄縣路竹鄉<br>
-                    <strong>戶籍：</strong>台南市新營區
+                    <strong>家鄉：</strong>台南市新營區
                 </p>
             </div>
             <div class="card">
@@ -50,11 +59,12 @@
                 </p>
             </div>
             <div class="card">
-                <div class="card-icon">🎨</div>
+                <div class="card-icon">🛠️</div>
                 <h3>比賽</h3>
                 <p>
                     工科賽： <strong>配管優勝</strong><br>
                     分區賽： <strong>配管銅牌</strong><br>
+                    TAECT2026： <strong>教學媒體競賽第二名</strong><br>
                 </p>
             </div>
         </div>
@@ -66,11 +76,13 @@
         <div class="gold">
             <div id="text">如何快速累積第一桶金？</div>
             <div id="answer">
+            <div class="bucket-container">
                 <span id="btn">先買個桶</span>
                 <div class="bucket-wrap">
-                    <img id="bucketImg" src="images/桶子.jpg" alt="桶子">
+                    <i id="bucketImg" class="fa-solid fa-trash"></i>
                     <span id="bucketCount">0</span>
                 </div>
+            </div>
             </div>
         </div>
 
@@ -85,9 +97,18 @@
     <button id="magicBtn" class="floating-btn">驚喜</button>
 
     <div class="contact">
-        <a href="https://www.instagram.com/gr_wqx_sti/" target="_blank">前往佬溫Instagram</a>
-        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">前往YouTube</a>
-        <a href="https://github.com/wered0981134170-max" target="_blank">前往佬溫GitHub</a>
+        <a href="https://www.instagram.com/gr_wqx_sti/" target="_blank">
+            <i class="fa-brands fa-instagram"></i>
+            前往佬溫Instagram
+        </a>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+            <i class="fa-brands fa-youtube"></i>
+            前往YouTube
+        </a>
+        <a href="https://github.com/wered0981134170-max" target="_blank">
+            <i class="fa-brands fa-github"></i>
+            前往佬溫GitHub
+        </a>
     </div>
 
 <script>
@@ -212,18 +233,9 @@ function createExplosion() {
 // ===== 第一桶金：點問題噴金幣，拖進桶子 =====
 const question = document.getElementById("text");
 const answer = document.getElementById("answer");
-const bucketImg = document.getElementById("bucketImg");
 const bucketCount = document.getElementById("bucketCount");
 const coinLayer = document.getElementById("coinLayer");
 
-// 找不到 images/桶子.jpg 時，用 emoji 頂替
-bucketImg.addEventListener("error", () => {
-    bucketImg.replaceWith(Object.assign(document.createElement("div"), {
-        id: "bucketImg",
-        textContent: "🪣",
-        style: "font-size:56px;line-height:70px;width:70px;transition:transform .2s"
-    }));
-}, { once: true });
 const getBucket = () => document.getElementById("bucketImg");
 
 const COIN_SIZE = 34;
@@ -257,7 +269,7 @@ function sprayCoins() {
         const speed = 500 + Math.random() * 600;
         const el = document.createElement("div");
         el.className = "coin";
-        el.textContent = "$";
+        el.textContent = "🪙";
         coinLayer.appendChild(el);
 
         const coin = {
