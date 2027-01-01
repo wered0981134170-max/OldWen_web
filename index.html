@@ -118,32 +118,21 @@
 <script>
 
 const originalMessages = [
-    "佬溫一詞出現在2015年",
-    "佬溫畫一張圖2小時上下",
-    "黃埔大內褲",
+    "佬溫一詞來自2015年",
     "入學台南高工畢業成大南工",
     "黃金右邊",
-    "佬溫寫過小說",
     "夢想車是 SUBARU WRX STi",
-    "車子壞掉因為上武嶺",
-    "佬溫很少打遊戲",
+    "車壞掉因為上武嶺",
     "跑山專家",
-    "對不起我騙了你 捲菸的煙草不來自後山",
-    "狂って hey kid 閉ざした昨日を照らして 行き場ない衝動",
     "第一志願台師",
     "第二志願雲科",
-    "工具人",
-    "玩水電",
+    "水電工",
     "照片裡面可能是佬溫最瘦的時候",
-    "佬溫最重130公斤",
-    "佬溫172公分",
     "國一170國二167",
-    "臭臭果實能力人",
     "EJ20 水平對臥",
     "DADDY! DADDY! DO! 欲しいのさ あなたのすべてが",
     "1AP殺庫珥修",
     "BANANA MAN",
-    "3年瘦20公斤",
     "醉喜歡威士忌",
     "ENFJ",
     "溫?温?",
@@ -234,7 +223,6 @@ function createExplosion() {
     }
 }
 
-// ===== 第一桶金：點問題噴金幣，拖進桶子 =====
 const question = document.getElementById("text");
 const answer = document.getElementById("answer");
 const bucketCount = document.getElementById("bucketCount");
@@ -255,20 +243,19 @@ let rafId = null;
 let lastTime = 0;
 
 question.addEventListener("click", () => {
-    question.style.display = "none";  // 按完問題就消失
+    question.style.display = "none";
     answer.classList.add("show");
     sprayCoins();                     // 等「先買個桶」出現後再抓位置
 }, { once: true });
 
 function sprayCoins() {
-    // 從「先買個桶」的左邊噴出，避免一噴出來就碰到右邊的桶子
     const r = document.getElementById("btn").getBoundingClientRect();
     const cx = r.left - COIN_SIZE;
     const cy = r.top + r.height / 2 - COIN_SIZE / 2;
 
     for (let i = 0; i < COINS_PER_CLICK; i++) {
         if (coins.length >= MAX_COINS) break;
-        // 往左上方噴（-0.95π ~ -0.55π），遠離右邊的桶子
+        // 遠離右邊的桶子
         const angle = -Math.PI * (0.55 + Math.random() * 0.4);
         const speed = 500 + Math.random() * 600;
         const el = document.createElement("div");
@@ -321,8 +308,6 @@ function tick(now) {
         }
         if (!c.resting || c.dragging) moving = true;
         c.el.style.transform = `translate(${c.x}px, ${c.y}px)`;
-
-        // 金幣和桶子重疊就算放入（不管是飛過去、掉進去還是拖過去）
         if (touchesBucket(c, b)) caught.push(c);
     }
     caught.forEach(dropIntoBucket);
@@ -330,13 +315,13 @@ function tick(now) {
     rafId = moving ? requestAnimationFrame(tick) : null;
 }
 
-// 視窗大小改變時，讓停住的金幣重新落到新的地板
+// 視窗大小改變時，金幣不便
 window.addEventListener("resize", () => {
     coins.forEach(c => c.resting = false);
     startLoop();
 });
 
-// 用金幣本身的範圍跟桶子的範圍比對（相對位置），碰到就算
+// 相對放入
 function touchesBucket(c, b) {
     return c.x + COIN_SIZE > b.left && c.x < b.right &&
            c.y + COIN_SIZE > b.top  && c.y < b.bottom;
@@ -363,7 +348,7 @@ function enableDrag(coin) {
         if (!coin.dragging) return;
         const t = performance.now();
         const dtm = Math.max((t - lastT) / 1000, 0.001);
-        // 記錄速度，放手時可以「丟」出去
+        // 可以「丟」出去
         coin.vx = (e.clientX - lastX) / dtm;
         coin.vy = (e.clientY - lastY) / dtm;
         lastX = e.clientX; lastY = e.clientY; lastT = t;
@@ -376,7 +361,7 @@ function enableDrag(coin) {
         if (!coin.dragging) return;
         coin.dragging = false;
         el.classList.remove("dragging");
-        // 限制丟出的速度，避免飛太快（碰到桶子會在 tick 裡自動算放入）
+        // 限制丟出的速度，避免飛太快
         const max = 1500;
         coin.vx = Math.max(-max, Math.min(max, coin.vx));
         coin.vy = Math.max(-max, Math.min(max, coin.vy));
@@ -386,7 +371,7 @@ function enableDrag(coin) {
 }
 
 function dropIntoBucket(coin) {
-    coin.dragging = false;            // 拖到一半碰到桶子，直接收走
+    coin.dragging = false;            // 碰到桶子，直接收走
     coins = coins.filter(c => c !== coin);
 
     const b = getBucket().getBoundingClientRect();
@@ -401,7 +386,7 @@ function dropIntoBucket(coin) {
 
     const bucket = getBucket();
     bucket.classList.remove("gulp");
-    void bucket.offsetWidth; // 重新觸發動畫
+    void bucket.offsetWidth;
     bucket.classList.add("gulp");
 }
 </script>
