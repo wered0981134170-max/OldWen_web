@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OldWen</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <h1 class="title">個人網頁 · GR_WQX_STi</h1>
+        <div class="nav-links">
+            <a href="index.html" class="active">首頁</a>
+            <a href="gallery.html">畫廊</a>
+            <a href="event.html">賽事</a>
+        </div>
+    </nav>
+
+    <h2 class="gallery-title">賽事精選</h2>
+
+    <div class="video-list">
+        <video controls playsinline preload="metadata">
+            <source src="video/v1.mp4" type="video/mp4">
+        </video>
+
+        <video controls playsinline preload="metadata">
+            <source src="video/v2.mp4" type="video/mp4">
+        </video>
+
+        <video controls playsinline preload="metadata">
+            <source src="video/v3.mp4" type="video/mp4">
+        </video>
+
+        <video controls playsinline preload="metadata">
+            <source src="video/v4.mp4" type="video/mp4">
+        </video>
+    </div>
+
+
+    <!-- 訊息容器 -->
+    <div id="messageContainer"></div>
+    <!-- 爆炸粒子容器 -->
+    <div id="explosionContainer"></div>
+    <button id="magicBtn" class="floating-btn">驚喜</button>
+
+    <div class="contact">
+        <a href="https://www.instagram.com/gr_wqx_sti/" target="_blank">前往佬溫Instagram</a>
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">前往YouTube</a>
+        <a href="https://github.com/wered0981134170-max" target="_blank">前往佬溫GitHub</a>
+    </div>
+
+<script>
+
+const originalMessages = [
+    "佬溫一詞出現在2015年",
+    "佬溫畫一張圖2小時上下",
+    "黃埔大內褲",
+    "入學台南高工畢業成大南工",
+    "黃金右邊",
+    "佬溫寫過小說",
+    "夢想車是 SUBARU WRX STi",
+    "車子壞掉因為上武嶺",
+    "跑山專家",
+    "第一志願台師",
+    "第二志願雲科",
+    "工具人",
+    "玩水電",
+    "照片裡面可能是佬溫最瘦的時候",
+    "國一170國二167",
+    "臭臭果實能力人",
+    "EJ20 水平對臥",
+    "DADDY! DADDY! DO! 欲しいのさ あなたのすべてが",
+    "1AP殺庫珥修",
+    "BANANA MAN",
+    "3年瘦20公斤",
+    "醉喜歡威士忌",
+    "ENFJ",
+    "溫?温?",
+    "烜注音ㄒㄩㄢˇ",
+    "十分簡單九十分很難",
+];
+
+// =========
+let messages = [...originalMessages];
+let clickCount = 0;
+let positionIndex = 0;
+
+const button = document.getElementById("magicBtn");
+const container = document.getElementById("messageContainer");
+const explosionContainer = document.getElementById("explosionContainer");
+
+const positions = [
+    { bottom: 140, right: 30 },
+    { bottom: 200, right: 120 },
+    { bottom: 140, right: 200 }
+];
+
+button.addEventListener("click", () => {
+    clickCount++;
+    if (clickCount % 10 === 0) {
+        createExplosion();
+        createMessage("你按了" + clickCount + "次哦");
+        return;
+    }
+    if (messages.length === 0) {
+        messages = [...originalMessages];
+    }
+    const randomIndex = Math.floor(Math.random() * messages.length);
+    const text = messages.splice(randomIndex, 1)[0];
+    createMessage(text);
+});
+function createMessage(text) {
+    const msg = document.createElement("div");
+    msg.className = "glass-message";
+    msg.innerText = text;
+    const pos = positions[positionIndex % positions.length];
+    msg.style.bottom = pos.bottom + "px";
+    msg.style.right = pos.right + "px";
+    positionIndex++;
+    container.appendChild(msg);
+    setTimeout(() => {
+        msg.classList.add("show");
+    }, 50);
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+        setTimeout(() => {
+            msg.remove();
+        }, 500);
+    }, 4000);
+}
+
+function createExplosion() {
+
+    // 畫面震動
+    document.body.classList.add("shake");
+    setTimeout(() => {
+        document.body.classList.remove("shake");
+    }, 600);
+
+    const totalParticles = 150;
+
+    for (let i = 0; i < totalParticles; i++) {
+
+        const particle = document.createElement("div");
+        particle.className = "particle";
+
+        // 隨機顏色
+        const colors = ["#ff4d4d", "#ffd700", "#00ffff", "#ff00ff", "#00ff7f"];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        // 從畫面中心炸開
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        particle.style.left = centerX + "px";
+        particle.style.top = centerY + "px";
+
+        // 隨機方向
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 600 + 200;
+
+        particle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        particle.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        explosionContainer.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 1500);
+    }
+}
+
+function toggleAnswer(){
+    const question = document.getElementById("text");
+    const answer = document.getElementById("btn");
+
+    if(answer.style.display === "block"){
+        answer.style.display = "none";
+        question.style.display = "block";
+    }else{
+        question.style.display = "none";
+        answer.style.display = "block";
+    }
+}
+</script>
+</body>
+</html>
